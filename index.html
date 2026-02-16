@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cara E-commerce</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Configure Tailwind to use the brand color -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand': '#088178',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                },
+            },
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <style>
+        /* Base page section style */
+        .page-section {
+            display: none; /* Hide all pages by default */
+        }
+        /* Style for the currently active page */
+        .page-section.active {
+            display: block; /* Show the active page */
+        }
+
+        /* Re-create the video's box-shadow for features */
+        .feature-box {
+            box-shadow: 20px 20px 34px rgba(0, 0, 0, 0.03);
+            transition: box-shadow 0.3s ease;
+        }
+        .feature-box:hover {
+            box-shadow: 10px 10px 54px rgba(70, 62, 221, 0.1);
+        }
+
+        /* Product card shadow */
+        .product-card {
+            transition: box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            box-shadow: 20px 20px 30px rgba(0, 0, 0, 0.06);
+        }
+        
+        /* Style for the mobile menu */
+        #mobile-menu {
+            transition: right 0.3s ease-in-out;
+        }
+        #mobile-menu.active {
+            right: 0;
+        }
+    </style>
+</head>
+<body class="font-sans" onload="initApp()">
+
+    <!-- Header Section -->
+    <section id="header" class="flex items-center justify-between px-6 py-5 bg-white shadow-md sticky top-0 z-50 lg:px-12">
+        <!-- Logo -->
+        <a href="#"><img src="https://placehold.co/120x40/088178/white?text=Cara" alt="Logo" class="h-8"></a>
+        
+        <!-- Desktop Navigation -->
+        <div>
+            <ul id="navbar" class="hidden lg:flex items-center space-x-8">
+                <li><a href="#" class="nav-link text-lg font-medium text-gray-700 hover:text-brand transition-colors" data-page="page-home">Home</a></li>
+                <li><a href="#" class="nav-link text-lg font-medium text-gray-700 hover:text-brand transition-colors" data-page="page-shop">Shop</a></li>
+                <li><a href="#" class="nav-link text-lg font-medium text-gray-700 hover:text-brand transition-colors" data-page="page-cart"><i class="fa-solid fa-shopping-bag"></i></a></li>
+            </ul>
+        </div>
+        
+        <!-- Mobile Menu Toggle -->
+        <div class="lg:hidden flex items-center gap-6">
+            <a href="#" class="nav-link text-xl" data-page="page-cart"><i class="fa-solid fa-shopping-bag"></i></a>
+            <button id="mobile-menu-button" class="text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Mobile Menu (Hidden by default) -->
+    <div id="mobile-menu" class="lg:hidden fixed top-0 -right-full w-3/4 max-w-sm h-full bg-white shadow-2xl z-50 p-6">
+        <button id="mobile-menu-close" class="absolute top-6 right-6 text-2xl">
+            <i class="fa-solid fa-times"></i>
+        </button>
+        <ul class="flex flex-col space-y-6 mt-16">
+            <li><a href="#" class="nav-link text-lg font-medium text-gray-700 hover:text-brand transition-colors" data-page="page-home">Home</a></li>
+            <li><a href="#" class="nav-link text-lg font-medium text-gray-700 hover:text-brand transition-colors" data-page="page-shop">Shop</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Page: Home -->
+        <section id="page-home" class="page-section active">
+            <!-- Hero Section -->
+            <section id="hero" class="flex flex-col items-start justify-center px-6 lg:px-12 h-[85vh] bg-cover bg-center bg-no-repeat" style="background-image: url('https://placehold.co/1920x1080/f3f4f6/9ca3af?text=New+Styles+Arrive')">
+                <h4 class="text-xl font-medium pb-4">Trade-in-offer</h4>
+                <h2 class="text-5xl font-bold text-gray-800">Super value deals</h2>
+                <h1 class="text-6xl font-bold text-brand">On all products</h1>
+                <p class="text-gray-600 my-4">Save more with coupons & up to 70% off!</p>
+                <button class="nav-link bg-brand text-white px-8 py-3 rounded-md text-lg font-medium hover:bg-opacity-90 transition-colors" data-page="page-shop">
+                    Shop Now
+                </button>
+            </section>
+            
+            <!-- Features Section -->
+            <section id="feature" class="px-6 py-12 lg:px-12 lg:py-20 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <div class="feature-box border border-gray-200 rounded-md p-6 text-center">
+                    <img src="https://media.istockphoto.com/id/1309243817/vector/fast-delivery-truck-with-motion-lines-online-delivery-express-delivery-quick-move-fast.jpg?s=612x612&w=0&k=20&c=l2JlE6VQ4uRS6jABMS558puDgTyhEJW0bSiPhbBgXMc=" alt="Free Shipping" class="w-full mb-3 rounded-md">
+                    <h6 class="mt-2 inline-block px-3 py-1 rounded-sm bg-pink-100 text-brand font-medium">Free Shipping</h6>
+                </div>
+                <!-- Other feature boxes... -->
+                <div class="feature-box border border-gray-200 rounded-md p-6 text-center">
+                    <img src="https://previews.123rf.com/images/artinspiring/artinspiring1811/artinspiring181100951/127434622-online-shopping-on-website-buy-clothes-online-e-commerce-and-delivery-concept-order-goods-and-get.jpg" alt="Online Order" class="w-full mb-3 rounded-md">
+                    <h6 class="mt-2 inline-block px-3 py-1 rounded-sm bg-green-100 text-brand font-medium">Online Order</h6>
+                </div>
+                <div class="feature-box border border-gray-200 rounded-md p-6 text-center">
+                    <img src="https://media.licdn.com/dms/image/v2/C5612AQECfLH-r4UAYA/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1606219140898?e=2147483647&v=beta&t=lmnfwdoiZ-61j5t-1pgHT2VxoLFXO9NITGyOMvnoNI4" alt="Save Money" class="w-full mb-3 rounded-md">
+                    <h6 class="mt-2 inline-block px-3 py-1 rounded-sm bg-blue-100 text-brand font-medium">Save Money</h6>
+                </div>
+                <div class="feature-box border border-gray-200 rounded-md p-6 text-center">
+                    <img src="https://static.vecteezy.com/system/resources/previews/054/945/344/non_2x/illustration-of-people-using-smartphones-for-online-shopping-with-promotions-and-delivery-services-vector.jpg" alt="Promotions" class="w-full mb-3 rounded-md">
+                    <h6 class="mt-2 inline-block px-3 py-1 rounded-sm bg-indigo-100 text-brand font-medium">Promotions</h6>
+                </div>
+                <div class="feature-box border border-gray-200 rounded-md p-6 text-center">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_V-8pSlGzQvsktk8RqjO3AXEzuHhTwrK_MA&s" alt="Happy Sell" class="w-full mb-3 rounded-md">
+                    <h6 class="mt-2 inline-block px-3 py-1 rounded-sm bg-purple-100 text-brand font-medium">Happy Sell</h6>
+                </div>
+                <div class="feature-box border border-gray-200 rounded-md p-6 text-center">
+                    <img src="https://img.freepik.com/premium-vector/24-7-support-abstract-style-white-background-customer-service-online-support-call-center_123447-1208.jpg?w=360" alt="24/7 Support" class="w-full mb-3 rounded-md">
+                    <h6 class="mt-2 inline-block px-3 py-1 rounded-sm bg-yellow-100 text-brand font-medium">24/7 Support</h6>
+                </div>
+            </section>
+            
+            <!-- Featured Products -->
+            <section id="product1" class="px-6 py-12 lg:px-12 lg:py-20 text-center">
+                <h2 class="text-5xl font-bold text-gray-800">Featured Products</h2>
+                <p class="text-lg text-gray-600 my-4">Summer Collection New Modern Design</p>
+                <div id="featured-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-8">
+                    <!-- Product cards will be dynamically inserted here by JavaScript -->
+                </div>
+            </section>
+        </section>
+
+        <!-- Page: Shop -->
+        <section id="page-shop" class="page-section">
+            <!--Promotions Shop Hero Banner -->
+            <section id="page-header" class="flex flex-col items-center justify-center text-center h-[40vh] bg-cover bg-center" style="background-image: url('https://placehold.co/1920x400/088178/white?text=Shop')">
+                <h2 class="text-5xl font-bold text-white">#stayhome</h2>
+                <p class="text-lg text-white mt-4">Save more with coupons & up to 70% off!</p>
+            </section>
+            
+            <!-- All Products -->
+            <section id="product-list" class="px-6 py-12 lg:px-12 lg:py-20">
+                <div id="shop-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- All product cards will be dynamically inserted here by JavaScript -->
+                </div>
+            </section>
+        </section>
+
+        <!-- Page: Single Product Details -->
+        <section id="page-sproduct" class="page-section px-6 py-12 lg:px-12 lg:py-20 flex flex-col lg:flex-row gap-12">
+            <!-- Product Image Gallery -->
+            <div class="lg:w-2/5">
+                <img src="https://placehold.co/600x600/e2e8f0/cbd5e1?text=Main+Image" id="main-product-image" alt="Main Product" class="w-full rounded-lg shadow-md">
+                <div id="product-thumbnails" class="flex justify-between gap-2 mt-3">
+                    <!-- Thumbnail images will be dynamically inserted here -->
+                </div>
+            </div>
+            
+            <!-- Product Details -->
+            <div id="product-details-container" class="lg:w-3/5">
+                <h6 class="text-lg text-gray-600" id="product-detail-brand">Brand</h6>
+                <h4 class="text-4xl font-bold text-gray-800 my-3" id="product-detail-title">Product Title</h4>
+                <h2 class="text-3xl font-bold text-brand mb-4" id="product-detail-price">Rs0.00</h2>
+                <select id="product-detail-size" class="block w-full max-w-xs p-3 border border-gray-300 rounded-md mb-4 focus:outline-none focus:ring-2 focus:ring-brand">
+                    <option>Select Size</option>
+                    <option>XL</option>
+                    <option>L</option>
+                    <option>M</option>
+                    <option>S</option>
+                </select>
+                <div class="flex items-center gap-3 mb-6">
+                    <input id="product-detail-quantity" type="number" value="1" min="1" class="w-16 p-3 text-center border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand">
+                    <button id="add-to-cart-btn" class="bg-brand text-white px-8 py-3 rounded-md text-lg font-medium hover:bg-opacity-90 transition-colors">Add To Cart</button>
+                </div>
+                <h4 class="text-2xl font-bold text-gray-800 mb-2">Product Details</h4>
+                <p class="text-gray-600 leading-relaxed" id="product-detail-desc">
+                    Product description will go here. This is placeholder text describing the item, its fit, and the materials it's made from.
+                </p>
+            </div>
+        </section>
+
+        <!-- Page: Cart -->
+        <section id="page-cart" class="page-section px-6 py-12 lg:px-12 lg:py-20">
+            <!-- Cart Hero Banner -->
+            <section id="cart-header" class="flex flex-col items-center justify-center text-center h-[40vh] bg-cover bg-center" style="background-image: url('https://placehold.co/1920x400/088178/white?text=Cart')">
+                <h2 class="text-5xl font-bold text-white">#shoppingcart</h2>
+                <p class="text-lg text-white mt-4">Review your items and proceed to checkout.</p>
+            </section>
+            
+            <!-- Cart Table -->
+            <section id="cart-table-section" class="mt-16 overflow-x-auto">
+                <table class="w-full border-collapse whitespace-nowrap">
+                    <thead>
+                        <tr class="border-b border-gray-300">
+                            <th class="py-3 px-2 text-left uppercase text-sm font-semibold text-gray-600">Remove</th>
+                            <th class="py-3 px-2 text-left uppercase text-sm font-semibold text-gray-600">Image</th>
+                            <th class="py-3 px-2 text-left uppercase text-sm font-semibold text-gray-600">Product</th>
+                            <th class="py-3 px-2 text-left uppercase text-sm font-semibold text-gray-600">Price</th>
+                            <th class="py-3 px-2 text-left uppercase text-sm font-semibold text-gray-600">Quantity</th>
+                            <th class="py-3 px-2 text-left uppercase text-sm font-semibold text-gray-600">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-table-body">
+                        <!-- Cart items will be dynamically inserted here -->
+                        <!-- Example Row (to be removed) -->
+                        <tr>
+                            <td colspan="6" class="py-10 px-2 text-center text-gray-500">Your cart is currently empty.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <!-- Cart Totals -->
+            <section id="cart-totals" class="mt-12 flex flex-col lg:flex-row justify-between gap-12">
+                <div class="lg:w-1/2">
+                    <!-- Coupon section can be added here -->
+                </div>
+                <div class="lg:w-1/2 border border-gray-200 rounded-md p-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Cart Totals</h3>
+                    <div class="flex justify-between items-center text-lg text-gray-700 border-b border-gray-200 pb-3">
+                        <span>Cart Subtotal</span>
+                        <span id="cart-subtotal">Rs0.00</span>
+                    </div>
+                    <div class="flex justify-between items-center text-lg text-gray-700 border-b border-gray-200 py-3">
+                        <span>Shipping</span>
+                        <span>Free</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xl font-bold text-gray-800 pt-3">
+                        <span>Total</span>
+                        <span id="cart-total">Rs0.00</span>
+                    </div>
+                    <button class="w-full bg-brand text-white px-6 py-3 rounded-md text-lg font-medium hover:bg-opacity-90 transition-colors mt-6">Proceed to Checkout</button>
+                </div>
+            </section>
+        </section>
+        
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="px-6 py-12 lg:px-12 lg:py-20 bg-gray-50 border-t border-gray-200">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Column 1 -->
+            <div>
+                <img src="https://placehold.co/120x40/088178/white?text=Cara" alt="Logo" class="h-8 mb-4">
+                <h4 class="text-lg font-bold mb-3">Contact</h4>
+                <p class="text-gray-600 mb-1"><strong>Address:</strong> 562 Wellington Road, San Francisco</p>
+                <p class="text-gray-600 mb-1"><strong>Phone:</strong> +01 2222 365 / (+91) 01 2345 6789</p>
+                <p class="text-gray-600 mb-3"><strong>Hours:</strong> 10:00 - 18:00, Mon - Sat</p>
+                <h4 class="text-lg font-bold mb-2">Follow Us</h4>
+                <div class="flex space-x-3 text-gray-600">
+                    <a href="#" class="hover:text-brand"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-brand"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-brand"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-brand"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#" class="hover:text-brand"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <!-- Column 2 -->
+            <div>
+                <h4 class="text-lg font-bold mb-3">About</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-600 hover:text-brand">About Us</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-brand">Delivery Information</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-brand">Privacy Policy</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-brand">Terms & Conditions</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-brand">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 3 -->
+            <div>
+                <h4 class="text-lg font-bold mb-3">My Account</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-600 hover:text-brand">Sign In</a></li>
+                    <li><a href="#" class="nav-link text-gray-600 hover:text-brand" data-page="page-cart">View Cart</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-brand">My Wishlist</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-brand">Track My Order</a></li>
+                    <li><a href="#" class="text-gray-600 hover:text-brand">Help</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 4 -->
+            <div>
+                <h4 class="text-lg font-bold mb-3">Install App</h4>
+                <p class="text-gray-600 mb-2">From App Store or Google Play</p>
+                <div class="flex gap-2">
+                    <img src="https://placehold.co/150x50/e5e7eb/374151?text=App+Store" alt="App Store" class="h-12 border border-gray-300 rounded-md">
+                    <img src="https://placehold.co/150x50/e5e7eb/374151?text=Google+Play" alt="Google Play" class="h-12 border border-gray-300 rounded-md">
+                </div>
+                <p class="text-gray-600 my-3">Secured Payment Gateways</p>
+                <img src="https://placehold.co/250x50/e5e7eb/374151?text=Payment+Methods" alt="Payment Methods" class="h-10">
+            </div>
+        </div>
+        
+        <!-- Copyright -->
+        <div class="text-center mt-10 pt-6 border-t border-gray-300">
+            <p class="text-gray-600">&copy; 2025, Tech2 etc - HTML CSS JS E-commerce Template</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- DATABASE ---
+        // A simple array of objects to act as our product database
+        const allProducts = [
+            {
+                id: 1,
+                brand: 'adidas',
+                title: 'Cartoon Astronaut T-Shirt',
+                price: 78.00,
+                description: 'A comfortable and stylish t-shirt featuring a unique cartoon astronaut print. Made from 100% premium cotton, this shirt offers a great fit and feel. Perfect for casual wear.',
+                images: [
+                    'https://www.tradeinn.com/f/13848/138489745_3/adidas-originals-stokd-alien-short-sleeve-t-shirt.webp',
+                    'https://assets.solesense.com/en/images/products/500/adidas-neo-cartoon-astronaut-pattern-printing-round-neck-sports-short-sleeve-white-t-shirt-hy4625_1.jpg',
+                    'https://www.huetrap.com/cdn/shop/products/1_49f5e122-c2b8-46fd-a4b0-8b168e150ce0.jpg?v=1710833947',
+                    'https://m.media-amazon.com/images/I/41nKJBk7m2L.jpg'
+                ]
+            },
+            {
+                id: 2,
+                brand: 'Nike',
+                title: 'Leafy Pattern Shirt',
+                price: 82.00,
+                description: 'Get ready for summer with this vibrant leafy pattern shirt. Lightweight and breathable, it\'s ideal for warm weather, vacations, or just making a style statement.',
+                images: [
+                    'https://assets.myntassets.com/w_412,q_30,dpr_3,fl_progressive,f_webp/assets/images/productimage/2019/2/18/6b796249-b1a2-4cbd-89ff-18cb9504538e1550495314866-1.jpg',
+                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRR5SjZNh1YJ2HnHYWEnPmMRf2lSxmkDwvbNg&s'
+                ]
+            },
+            {
+                id: 3,
+                brand: 'Puma',
+                title: 'Rose-Embroidered Shirt',
+                price: 75.00,
+                description: 'A classic button-down shirt with a modern twist. Features delicate rose embroidery on the collar and cuffs. A versatile piece for both smart and casual looks.',
+                images: [
+                    'https://img01.ztat.net/article/spp-media-p1/c96f7c3dce9d4154a60282c22ba685ee/8bb17c48ed444836a855a86ded9020ab.jpg?imwidth=1800&filter=packshot'
+                ]
+            },
+            {
+                id: 4,
+                brand: 'H&M',
+                title: 'White Floral Blouse',
+                price: 65.00,
+                description: 'An elegant white floral blouse with a soft, flowing fabric. The delicate print and design make it a perfect choice for brunches, office wear, or a day out.',
+                images: [
+                    'https://image.hm.com/assets/hm/02/0a/020ae51ba2502365eb7e28b9699a924972872c20.jpg?imwidth=2160',
+                    'https://assets.ajio.com/medias/sys_master/root/20240914/H0Gb/66e49a531d763220fae6e127/-1117Wx1400H-700421123-black-MODEL.jpg'
+                ]
+            },
+            {
+                id: 5,
+                brand: 'Zara',
+                title: 'Blue Denim Jacket',
+                price: 110.00,
+                description: 'The timeless denim jacket. This one comes in a perfect shade of blue with a slightly worn-in look for that vintage feel. A staple for any wardrobe.',
+                images: [
+                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTbYQ2WOtF5_6dvgWG-hSEZc3YjHjvmE5TAA&s'
+                ]
+            },
+            {
+                id: 6,
+                brand: 'Levi\'s',
+                title: 'Casual Cargo Pants',
+                price: 95.00,
+                description: 'Functional and fashionable cargo pants. With multiple pockets and a durable-yet-comfortable fabric, these are perfect for an active lifestyle or a relaxed, utilitarian look.',
+                images: [
+                    'https://assets.myntassets.com/w_412,q_30,dpr_3,fl_progressive,f_webp/assets/images/30189351/2024/9/13/ee9bcdee-74fa-4f73-8b0a-a96dfacc932d1726207451936-Levis-Men-Trousers-2691726207451503-1.jpg'
+                ]
+            },
+            {
+                id: 7,
+                brand: 'Uniqlo',
+                title: 'Linen Blend Trousers',
+                price: 88.00,
+                description: 'Stay cool and look sharp with these linen-blend trousers. They offer the perfect combination of casual comfort and sophisticated style for any season.',
+                images: [
+                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMNVEb6YFQdn9BILlTsBi9Sr5GfR6bUKcm-A&s'
+                ]
+            },
+            {
+                id: 8,
+                brand: 'Gap',
+                title: 'Graphic Hoodie',
+                price: 70.00,
+                description: 'A cozy graphic hoodie with a soft fleece interior. Features a bold front graphic and a classic kangaroo pocket. Your new go-to for comfort and style.',
+                images: [
+                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3riDQB_OlaISklKpnP6n310_LK4BR9c35og&s'
+                ]
+            }
+        ];
+
+        // --- GLOBAL STATE ---
+        let cartItems = []; // Array to store items in the cart
+
+        // --- INITIALIZATION ---
+        // This function runs when the page loads
+        function initApp() {
+            setupNavigation();
+            setupMobileMenu();
+            renderFeaturedProducts();
+            renderShopProducts();
+            setupProductDetailsPage();
+            renderCart();
+        }
+
+        // --- PAGE NAVIGATION (SPA ROUTER) ---
+        function setupNavigation() {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.dataset.page;
+                    if (pageId) {
+                        showPage(pageId);
+                    }
+                });
+            });
+        }
+        
+        // Function to show a page and hide others
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the target page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // Close mobile menu on navigation
+            document.getElementById('mobile-menu').classList.remove('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // --- MOBILE MENU ---
+        function setupMobileMenu() {
+            const menuButton = document.getElementById('mobile-menu-button');
+            const closeButton = document.getElementById('mobile-menu-close');
+            const menu = document.getElementById('mobile-menu');
+            
+            menuButton.addEventListener('click', () => {
+                menu.classList.add('active');
+            });
+            
+            closeButton.addEventListener('click', () => {
+                menu.classList.remove('active');
+            });
+        }
+
+        // --- PRODUCT RENDERING ---
+        
+        // Helper function to create a product card HTML string
+        function createProductCard(product) {
+            return `
+                <div class="product-card cursor-pointer border border-gray-200 rounded-xl shadow-sm p-4 relative" data-product-id="${product.id}">
+                    <img src="${product.images[0]}" alt="${product.title}" class="w-full rounded-lg mb-3">
+                    <div class="text-left">
+                        <span class="text-gray-500 text-sm">${product.brand}</span>
+                        <h5 class="text-lg font-bold text-gray-800 truncate">${product.title}</h5>
+                        <div class="flex items-center text-yellow-400 my-1">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand">Rs${product.price.toFixed(2)}</h4>
+                    </div>
+                    <div class="add-to-cart-icon absolute bottom-5 right-5 w-12 h-12 bg-green-100 text-brand rounded-full flex items-center justify-center leading-none border border-gray-200 hover:bg-brand hover:text-white transition-colors">
+                        <i class="fa-solid fa-shopping-cart"></i>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Featured Products (First 4)
+        function renderFeaturedProducts() {
+            const grid = document.getElementById('featured-products-grid');
+            const featuredProducts = allProducts.slice(0, 4);
+            grid.innerHTML = featuredProducts.map(createProductCard).join('');
+            
+            // Add click listeners
+            grid.addEventListener('click', (e) => {
+                const card = e.target.closest('.product-card');
+                if (card) {
+                    showProductDetails(card.dataset.productId);
+                }
+            });
+        }
+        
+        // Render All Products on Shop Page
+        function renderShopProducts() {
+            const grid = document.getElementById('shop-products-grid');
+            grid.innerHTML = allProducts.map(createProductCard).join('');
+            
+            // Add click listeners
+            grid.addEventListener('click', (e) => {
+                const card = e.target.closest('.product-card');
+                if (card) {
+                    showProductDetails(card.dataset.productId);
+                }
+            });
+        }
+        
+        // --- PRODUCT DETAILS PAGE ---
+        function showProductDetails(productId) {
+            const product = allProducts.find(p => p.id == productId);
+            if (!product) return;
+            
+            // Populate details
+            document.getElementById('main-product-image').src = product.images[0];
+            document.getElementById('product-detail-brand').textContent = product.brand;
+            document.getElementById('product-detail-title').textContent = product.title;
+            document.getElementById('product-detail-price').textContent = `Rs${product.price.toFixed(2)}`;
+            document.getElementById('product-detail-desc').textContent = product.description;
+            
+            // Store product ID on the 'Add to Cart' button
+            document.getElementById('add-to-cart-btn').dataset.productId = product.id;
+            
+            // Populate thumbnails
+            const thumbnailsContainer = document.getElementById('product-thumbnails');
+            thumbnailsContainer.innerHTML = product.images.map(imgSrc => `
+                <img src="${imgSrc}" alt="Thumbnail" class="thumbnail-image w-1/4 cursor-pointer rounded-md border border-gray-300">
+            `).join('');
+            
+            // Add click event to thumbnails
+            setupProductImageSwitcher();
+            
+            // Show the product details page
+            showPage('page-sproduct');
+        }
+        
+        // Handle thumbnail clicks
+        function setupProductImageSwitcher() {
+            const mainImage = document.getElementById('main-product-image');
+            document.querySelectorAll('.thumbnail-image').forEach(thumb => {
+                thumb.addEventListener('click', () => {
+                    mainImage.src = thumb.src;
+                });
+            });
+        }
+        
+        // Wire up the 'Add to Cart' button
+        function setupProductDetailsPage() {
+            document.getElementById('add-to-cart-btn').addEventListener('click', () => {
+                const productId = document.getElementById('add-to-cart-btn').dataset.productId;
+                const quantity = parseInt(document.getElementById('product-detail-quantity').value);
+                const size = document.getElementById('product-detail-size').value;
+                
+                if (size === 'Select Size') {
+                    // In a real app, you'd show a proper modal/alert
+                    console.warn('Please select a size'); 
+                    return;
+                }
+                
+                addToCart(productId, quantity, size);
+            });
+        }
+
+        // --- CART LOGIC ---
+        
+        // Add an item to the cart
+        function addToCart(productId, quantity, size) {
+            const product = allProducts.find(p => p.id == productId);
+            if (!product) return;
+            
+            // Check if item (with same ID and size) is already in cart
+            const existingItem = cartItems.find(item => item.id == productId && item.size === size);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cartItems.push({
+                    id: product.id,
+                    title: product.title,
+                    price: product.price,
+                    image: product.images[0],
+                    quantity: quantity,
+                    size: size
+                });
+            }
+            
+            // Update the cart display and show the cart page
+            renderCart();
+            showPage('page-cart');
+        }
+        
+        // Remove an item from the cart
+        function removeFromCart(itemId) {
+            // We use a unique ID for cart items (id + size)
+            cartItems = cartItems.filter(item => (item.id + item.size) !== itemId);
+            renderCart();
+        }
+        
+        // Re-draw the entire cart table and totals
+        function renderCart() {
+            const cartBody = document.getElementById('cart-table-body');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total');
+            
+            if (cartItems.length === 0) {
+                cartBody.innerHTML = `<tr><td colspan="6" class="py-10 px-2 text-center text-gray-500">Your cart is currently empty.</td></tr>`;
+                subtotalEl.textContent = 'Rs0.00';
+                totalEl.textContent = 'Rs0.00';
+                return;
+            }
+            
+            let cartHTML = '';
+            let subtotal = 0;
+            
+            cartItems.forEach(item => {
+                const itemSubtotal = item.price * item.quantity;
+                subtotal += itemSubtotal;
+                const cartItemId = item.id + item.size; // Unique ID for removal
+                
+                cartHTML += `
+                    <tr class="border-b border-gray-200">
+                        <td class="py-4 px-2">
+                            <button class="remove-from-cart-btn text-red-500 hover:text-red-700" data-item-id="${cartItemId}">
+                                <i class="fa-solid fa-times-circle text-xl"></i>
+                            </button>
+                        </td>
+                        <td class="py-4 px-2">
+                            <img src="${item.image}" alt="${item.title}" class="w-16 h-16 object-cover rounded-md">
+                        </td>
+                        <td class="py-4 px-2 text-gray-700">${item.title} (${item.size})</td>
+                        <td class="py-4 px-2 text-gray-700">Rs${item.price.toFixed(2)}</td>
+                        <td class="py-4 px-2 text-gray-700">${item.quantity}</td>
+                        <td class="py-4 px-2 text-gray-700">Rs${itemSubtotal.toFixed(2)}</td>
+                    </tr>
+                `;
+            });
+            
+            cartBody.innerHTML = cartHTML;
+            subtotalEl.textContent = `Rs${subtotal.toFixed(2)}`;
+            totalEl.textContent = `rs${subtotal.toFixed(2)}`; // Assuming free shipping
+            
+            // Add event listeners to the new "Remove" buttons
+            document.querySelectorAll('.remove-from-cart-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    removeFromCart(e.currentTarget.dataset.itemId);
+                });
+            });
+        }
+
+    </script>
+</body>
+</html>
